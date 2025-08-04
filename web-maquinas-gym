@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PowerGym Equipos Profesionales | Máquinas para Gimnasios</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;900&display=swap');
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #1a1a1a 0%, #333333 100%);
+        }
+        
+        .equipment-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.3);
+        }
+        
+        .testimonial-card {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.2);
+        }
+    </style>
+</head>
+<body class="bg-gray-100">
+    <!-- Header -->
+    <header class="gradient-bg text-white sticky top-0 z-50 shadow-lg">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <i class="fas fa-dumbbell text-2xl text-orange-500"></i>
+                <h1 class="text-2xl font-bold">Power<span class="text-orange-500">Gym</span></h1>
+            </div>
+            
+            <nav class="hidden md:block">
+                <ul class="flex space-x-8">
+                    <li><a href="#inicio" class="hover:text-orange-400 transition">Inicio</a></li>
+                    <li><a href="#productos" class="hover:text-orange-400 transition">Productos</a></li>
+                    <li><a href="#beneficios" class="hover:text-orange-400 transition">Beneficios</a></li>
+                    <li><a href="#testimonios" class="hover:text-orange-400 transition">Testimonios</a></li>
+                    <li><a href="#contacto" class="hover:text-orange-400 transition">Contacto</a></li>
+                </ul>
+            </nav>
+            
+            <button class="md:hidden text-xl" id="menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile menu -->
+        <div class="md:hidden hidden py-4 gradient-bg border-t border-gray-700" id="mobile-menu">
+            <ul class="flex flex-col items-center space-y-4">
+                <li><a href="#inicio" class="hover:text-orange-400 transition">Inicio</a></li>
+                <li><a href="#productos" class="hover:text-orange-400 transition">Productos</a></li>
+                <li><a href="#beneficios" class="hover:text-orange-400 transition">Beneficios</a></li>
+                <li><a href="#testimonios" class="hover:text-orange-400 transition">Testimonios</a></li>
+                <li><a href="#contacto" class="hover:text-orange-400 transition">Contacto</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="inicio" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0">
+            <img src="https://placehold.co/1920x1080" alt="Gimnasio profesional bien iluminado con equipos de última generación, incluyendo máquinas Smith, bancas de pesas y mancuernas" class="w-full h-full object-cover">
+            <div class="absolute inset-0 bg-black opacity-50"></div>
+        </div>
+        
+        <div class="container mx-auto px-4 z-10 text-center text-white">
+            <h1 class="text-4xl md:text-6xl font-bold mb-6 leading-tight">EQUIPA TU GIMNASIO CON <span class="text-orange-500">LO MEJOR</span></h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">Maquinaria profesional, durabilidad comprobada y diseño ergonómico para satisfacer a tus clientes</p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <a href="#productos" class="bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-8 rounded-lg transition duration-300 text-lg">Ver Catálogo</a>
+                <a href="#contacto" class="bg-transparent border-2 border-white hover:bg-white hover:text-black text-white font-bold py-3 px-8 rounded-lg transition duration-300 text-lg">Cotización Express</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Categories -->
+    <section id="productos" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">NUESTROS PRODUCTOS</h2>
+            <p class="text-gray-600 text-center max-w-3xl mx-auto mb-12">Equipamiento profesional diseñado para el alto rendimiento y uso intensivo en gimnasios</p>
+            
+            <!-- Categories Navigation -->
+            <div class="flex overflow-x-auto pb-4 mb-8 space-x-2">
+                <button class="category-btn px-6 py-2 bg-orange-500 text-white rounded-full font-semibold" data-category="all">Todo</button>
+                <button class="category-btn px-6 py-2 bg-gray-200 hover:bg-gray-300 rounded-full font-semibold transition" data-category="barras">Barras</button>
+                <button class="category-btn px-6 py-2 bg-gray-200 hover:bg-gray-300 rounded-full font-semibold transition" data-category="pesas">Pesas</button>
+                <button class="category-btn px-6 py-2 bg-gray-200 hover:bg-gray-300 rounded-full font-semibold transition" data-category="bancas">Bancas</button>
+                <button class="category-btn px-6 py-2 bg-gray-200 hover:bg-gray-300 rounded-full font-semibold transition" data-category="maquinas">Máquinas Smith</button>
+                <button class="category-btn px-6 py-2 bg-gray-200 hover:bg-gray-300 rounded-full font-semibold transition" data-category="cardio">Cardio</button>
+            </div>
+            
+            <!-- Products Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Barra Olímpica -->
+                <div class="equipment-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300" data-category="barras">
+                    <div class="relative h-64">
+                        <img src="https://placehold.co/600x400" alt="Barra olímpica profesional de alto rendimiento con collar giratorio y agarre texturizado" class="w-full h-full object-cover">
+                        <span class="absolute top-4 left-4 bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-bold">NUEVO</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Barra Olímpica Elite Pro</h3>
+                        <p class="text-gray-600 mb-4">Resistencia de 680kg, collar giratorio y agarre diamantado para máximo control.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-gray-800">$299.99</span>
+                            <button class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg transition">Cotizar</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Juego de Pesas -->
+                <div class="equipment-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300" data-category="pesas">
+                    <div class="relative h-64">
+                        <img src="https://placehold.co/600x400" alt="Juego completo de pesas hexagonales de caucho negro con estante de almacenamiento" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Juego de Pesas Hexagonales</h3>
+                        <p class="text-gray-600 mb-4">Set de 150kg en caucho de alta densidad, protege pisos y reduce ruido.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-gray-800">$499.99</span>
+                            <button class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg transition">Cotizar</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Banca Ajustable -->
+                <div class="equipment-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300" data-category="bancas">
+                    <div class="relative h-64">
+                        <img src="https://placehold.co/600x400" alt="Banca de pesas ajustable profesional en acero reforzado con múltiples posiciones" class="w-full h-full object-cover">
+                        <span class="absolute top-4 left-4 bg-orange-500 text-white px-3 py-1 rounded-full text-sm font-bold">MÁS VENDIDO</span>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Banca Ajustable Pro Series</h3>
+                        <p class="text-gray-600 mb-4">7 posiciones, estructura de acero 3x3" y capacidad de 500kg.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-gray-800">$349.99</span>
+                            <button class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg transition">Cotizar</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Máquina Smith -->
+                <div class="equipment-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300" data-category="maquinas">
+                    <div class="relative h-64">
+                        <img src="https://placehold.co/600x400" alt="Máquina Smith profesional con guías lubricadas y sistema de seguridad automático" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Máquina Smith Pro</h3>
+                        <p class="text-gray-600 mb-4">Doble riel cromado, sistema de seguridad y paquete de accesorios incluido.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-gray-800">$1,299.99</span>
+                            <button class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg transition">Cotizar</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Kit Suspensión -->
+                <div class="equipment-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300" data-category="accesorios">
+                    <div class="relative h-64">
+                        <img src="https://placehold.co/600x400" alt="Kit de entrenamiento en suspensión con múltiples accesorios y soporte para puerta" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Kit TRX Profesional</h3>
+                        <p class="text-gray-600 mb-4">Sistema de entrenamiento completo con manual de ejercicios profesional.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-gray-800">$199.99</span>
+                            <button class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg transition">Cotizar</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Cinta Correr -->
+                <div class="equipment-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300" data-category="cardio">
+                    <div class="relative h-64">
+                        <img src="https://placehold.co/600x400" alt="Cinta de correr profesional con motor de 3.5HP, display digital y sistema de amortiguación" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Cinta Correr Pro Runner</h3>
+                        <p class="text-gray-600 mb-4">Motor 3.5HP, amortiguación profesional y programas de entrenamiento.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-gray-800">$1,599.99</span>
+                            <button class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-lg transition">Cotizar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features/Benefits -->
+    <section id="beneficios" class="py-16 bg-gray-100">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">POR QUÉ ELEGIRNOS</h2>
+            <p class="text-gray-600 text-center max-w-3xl mx-auto mb-12">Calidad profesional que mejora la experiencia de tu gimnasio y tus clientes</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                    <div class="text-orange-500 text-4xl mb-4">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Garantía Extendida</h3>
+                    <p class="text-gray-600">3-5 años en marcos y 1-2 años en componentes, la más extensa del mercado.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                    <div class="text-orange-500 text-4xl mb-4">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Entrega e Instalación</h3>
+                    <p class="text-gray-600">Servicio profesional de instalación incluido en compras mayores a $10,000.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                    <div class="text-orange-500 text-4xl mb-4">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Repuestos Disponibles</h3>
+                    <p class="text-gray-600">Todos los repuestos en stock para mantenimiento rápido y eficiente.</p>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-md text-center">
+                    <div class="text-orange-500 text-4xl mb-4">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3">Rentabilidad Comprobada</h3>
+                    <p class="text-gray-600">Equipos que aumentan la retención de clientes en gimnasios en un 35%.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section id="testimonios" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">OPINIONES DE CLIENTES</h2>
+            <p class="text-gray-600 text-center max-w-3xl mx-auto mb-12">Lo que dicen los dueños de gimnasios sobre nuestros productos</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="testimonial-card bg-gray-50 p-6 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <img src="https://placehold.co/80x80" alt="Carlos Méndez, dueño de gimnasio, hombre sonriente con camiseta deportiva" class="w-12 h-12 rounded-full object-cover mr-4">
+                        <div>
+                            <h4 class="font-bold">Carlos Méndez</h4>
+                            <p class="text-gray-500 text-sm">Gimnasio ActiveLife</p>
+                        </div>
+                    </div>
+                    <div class="text-gray-700 mb-4">
+                        <i class="fas fa-quote-left text-orange-300 mr-2"></i>
+                        Llevamos 2 años con las máquinas y parecen nuevas. La durabilidad es impresionante y nuestros clientes notan la diferencia.
+                    </div>
+                    <div class="text-orange-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card bg-gray-50 p-6 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <img src="https://placehold.co/80x80" alt="Ana Rodríguez, entrenadora personal, mujer fitness con pelo recogido" class="w-12 h-12 rounded-full object-cover mr-4">
+                        <div>
+                            <h4 class="font-bold">Ana Rodríguez</h4>
+                            <p class="text-gray-500 text-sm">BoxFit Studio</p>
+                        </div>
+                    </div>
+                    <div class="text-gray-700 mb-4">
+                        <i class="fas fa-quote-left text-orange-300 mr-2"></i>
+                        La banca ajustable es una maravilla. Mis clientes de powerlifting pueden entrenar con total seguridad y comodidad.
+                    </div>
+                    <div class="text-orange-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star-half-alt"></i>
+                    </div>
+                </div>
+                
+                <div class="testimonial-card bg-gray-50 p-6 rounded-lg">
+                    <div class="flex items-center mb-4">
+                        <img src="https://placehold.co/80x80" alt="Miguel Torres, gerente de gimnasio, hombre maduro con camisa formal" class="w-12 h-12 rounded-full object-cover mr-4">
+                        <div>
+                            <h4 class="font-bold">Miguel Torres</h4>
+                            <p class="text-gray-500 text-sm">Iron Fitness Club</p>
+                        </div>
+                    </div>
+                    <div class="text-gray-700 mb-4">
+                        <i class="fas fa-quote-left text-orange-300 mr-2"></i>
+                        Equipé todo mi nuevo gimnasio con PowerGym. El servicio post-venta y asesoramiento fueron excelentes.
+                    </div>
+                    <div class="text-orange-400">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Form -->
+    <section id="contacto" class="py-16 gradient-bg text-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl md:text-4xl font-bold text-center mb-4">CONTÁCTANOS</h2>
+            <p class="text-center max-w-3xl mx-auto mb-12">¿Listo para equipar tu gimnasio? Solicita una cotización personalizada o más información</p>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <div>
+                    <form id="contact-form" class="space-y-6">
+                        <div>
+                            <label for="name" class="block mb-2 font-medium">Nombre Completo</label>
+                            <input type="text" id="name" class="w-full px-4 py-3 rounded-lg bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-orange-500" required>
+                        </div>
+                        
+                        <div>
+                            <label for="email" class="block mb-2 font-medium">Correo Electrónico</label>
+                            <input type="email" id="email" class="w-full px-4 py-3 rounded-lg bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-orange-500" required>
+                        </div>
+                        
+                        <div>
+                            <label for="phone" class="block mb-2 font-medium">Teléfono</label>
+                            <input type="tel" id="phone" class="w-full px-4 py-3 rounded-lg bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                        </div>
+                        
+                        <div>
+                            <label for="gym" class="block mb-2 font-medium">Nombre del Gimnasio (si aplica)</label>
+                            <input type="text" id="gym" class="w-full px-4 py-3 rounded-lg bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-orange-500">
+                        </div>
+                        
+                        <div>
+                            <label for="message" class="block mb-2 font-medium">Mensaje</label>
+                            <textarea id="message" rows="4" class="w-full px-4 py-3 rounded-lg bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-orange-500" required></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-orange-500 hover:bg-orange-600 text-white font-bold py-3 px-4 rounded-lg transition">
+                            Enviar Mensaje
+                        </button>
+                    </form>
+                </div>
+                
+                <div class="flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-2xl font-bold mb-4">Información de Contacto</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-start">
+                                <i class="fas fa-map-marker-alt text-orange-500 text-xl mt-1 mr-4"></i>
+                                <p>Av. Gimnasio #1234, Col. Fitness, CDMX, 03810</p>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-phone-alt text-orange-500 text-xl mr-4"></i>
+                                <p>+52 55 1234 5678</p>
+                            </div>
+                            <div class="flex items-center">
+                                <i class="fas fa-envelope text-orange-500 text-xl mr-4"></i>
+                                <p>ventas@powergym.com</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-8">
+                        <h3 class="text-2xl font-bold mb-4">Horario de Atención</h3>
+                        <ul class="space-y-2">
+                            <li class="flex justify-between">
+                                <span>Lunes-Viernes</span>
+                                <span>9:00 AM - 7:00 PM</span>
+                            </li>
+                            <li class="flex justify-between">
+                                <span>Sábados</span>
+                                <span>10:00 AM - 3:00 PM</span>
+                            </li>
+                            <li class="flex justify-between">
+                                <span>Domingos</span>
+                                <span>Cerrado</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <i class="fas fa-dumbbell text-2xl text-orange-500"></i>
+                        <h3 class="text-2xl font-bold">Power<span class="text-orange-500">Gym</span></h3>
+                    </div>
+                    <p class="text-gray-400">Equipamiento profesional para gimnasios desde 2010. Calidad y durabilidad comprobada.</p>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Productos</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-orange-400 transition">Barras y Discos</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-orange-400 transition">Máquinas Smith</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-orange-400 transition">Bancas y Soporte</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-orange-400 transition">Equipo Cardio</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-orange-400 transition">Accesorios</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Enlaces Útiles</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-400 hover:text-orange-400 transition">Garantías</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-orange-400 transition">Servicio Técnico</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-orange-400 transition">Preguntas Frecuentes</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-orange-400 transition">Política de Privacidad</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-orange-400 transition">Términos y Condiciones</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-bold mb-4">Síguenos</h4>
+                    <div class="flex space-x-4 mb-4">
+                        <a href="#" class="text-gray-400 hover:text-orange-400 text-xl transition"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-orange-400 text-xl transition"><i class="fab fa-instagram"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-orange-400 text-xl transition"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="text-gray-400 hover:text-orange-400 text-xl transition"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                    <p class="text-gray-400">Suscríbete a nuestro newsletter</p>
+                    <div class="flex mt-2">
+                        <input type="email" placeholder="Tu correo" class="px-4 py-2 bg-gray-800 rounded-l-lg focus:outline-none focus:ring-1 focus:ring-orange-500 w-full">
+                        <button class="bg-orange-500 hover:bg-orange-600 px-4 rounded-r-lg"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-800 mt-8 pt-6 text-center text-gray-500">
+                <p>&copy; 2023 PowerGym Equipos Profesionales. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.getElementById('menu-btn').addEventListener('click', function() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        });
+        
+        // Filter products
+        const categoryButtons = document.querySelectorAll('.category-btn');
+        const equipmentCards = document.querySelectorAll('.equipment-card');
+        
+        categoryButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                const category = this.dataset.category;
+                
+                // Update active button
+                categoryButtons.forEach(btn => {
+                    btn.classList.remove('bg-orange-500', 'text-white');
+                    btn.classList.add('bg-gray-200', 'hover:bg-gray-300');
+                });
+                
+                this.classList.remove('bg-gray-200', 'hover:bg-gray-300');
+                this.classList.add('bg-orange-500', 'text-white');
+                
+                // Filter cards
+                equipmentCards.forEach(card => {
+                    if (category === 'all' || card.dataset.category === category) {
+                        card.classList.remove('hidden');
+                    } else {
+                        card.classList.add('hidden');
+                    }
+                });
+            });
+        });
+        
+        // Form submission
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Gracias por tu mensaje. Nos pondremos en contacto contigo en breve.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
+
